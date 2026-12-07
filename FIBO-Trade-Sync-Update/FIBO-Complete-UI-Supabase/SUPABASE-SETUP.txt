@@ -1,0 +1,22 @@
+FIBO SUPABASE LOGIN + CROSS-DEVICE PRACTICE DATA SYNC
+
+1. Open Supabase Dashboard for the same project configured in js/auth.js.
+2. Open SQL Editor > New query.
+3. Open SUPABASE-TRADE-SYNC.sql from this project, copy the entire file and run it.
+4. Confirm the table public.fibo_user_state exists under Table Editor.
+5. Keep Row Level Security enabled. The SQL creates policies so each signed-in user can access only their own row.
+6. Do NOT add a service_role key to the browser. Keep using the publishable key in js/auth.js.
+7. Open FIBO using Live Server, log out and log back in. The app loads that user's cloud state before starting its market/bot timers.
+
+WHAT SYNCS
+- Practice account balance and volume settings
+- Open positions and complete closed-trade history
+- Manual and bot trade source, strategy name, entry/exit, P&L, reason and timestamps
+- Saved strategies and bot enabled/paused settings
+
+IMPORTANT LIMITATIONS
+- This is a practice-trading prototype. Do not use it for real-money execution or treat the browser as a secure financial ledger.
+- Bot logic runs only while a FIBO browser session is open. Do not run the same bots on two devices simultaneously; both browser sessions could generate duplicate paper trades.
+- The cloud state is a single per-user JSON document. If two devices edit the same account at the same time, the most recent save can overwrite the other device's state. Use one active device at a time for now.
+- If the SQL script has not been run, authentication can still work but cloud trade sync will not. Check the browser console for the Supabase error.
+- Existing browser-only trade data is migrated to the first FIBO account that signs in on that browser after this update. It is not copied into other newly created accounts on that browser.
