@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIBO Trading App</title>
+  <!-- Look and feel -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- The app draws every screen inside this empty box -->
+  <div id="app"></div>
+
+  <!-- Chart tool (TradingView) - load first, never edit -->
+  <script src="chart-library.js"></script>
+  <!-- Backup: if the local file did not load, try the online copy -->
+  <script>window.LightweightCharts || document.write('<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"><\/script>');</script>
+
+  <!-- Supabase client must load before FIBO authentication. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Our code. Keep this order: each file uses the ones above it. -->
+  <script src="js/data.js"></script>      <!-- 1. starting data -->
+  <script src="js/market.js"></script>    <!-- 2. live prices -->
+  <script src="js/charts.js"></script>    <!-- 3. charts + Fibonacci -->
+  <script src="js/trading.js"></script>   <!-- 4. practice trading -->
+  <script src="js/strategy.js"></script>  <!-- 5. strategies + backtest -->
+  <script src="js/screens.js"></script>   <!-- 6. screens + buttons -->
+  <script src="js/terminal.js"></script>  <!-- 7. dedicated FIBO trading terminal -->
+  <script src="js/auth.js"></script>      <!-- 8. Supabase login and registration -->
+  <script src="js/main.js"></script>      <!-- 9. start the app (last) -->
+</body>
+</html>
